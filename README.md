@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Affly — Affiliate Automation for Threads
 
-## Getting Started
+Paste a Shopee/Lazada product link → AI generates engaging content → post to Instagram Threads.
 
-First, run the development server:
+## Features
+
+- **Product Scraper** — extracts name, price, and image from Shopee/Lazada links
+- **AI Content Generator** — uses OpenAI (GPT-4o-mini) to create affiliate posts
+- **Threads Integration** — posts directly via Meta's Threads API
+- **Post History** — tracks all generated/posted content with status
+- **Configurable** — tone (casual/professional/hype), language (EN/MS/ID), emoji, hashtags
+
+## Tech Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS v4
+- Prisma + SQLite
+- OpenAI API
+- Meta Threads API
+
+## Setup
 
 ```bash
+# Install dependencies
+npm install
+
+# Set up database
+npx prisma migrate dev
+
+# Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Go to **Settings** in the app to configure:
 
-## Learn More
+1. **OpenAI API Key** — get one at https://platform.openai.com/api-keys
+2. **Threads API** (optional) — set up at https://developers.facebook.com/
+   - Without Threads credentials, posts are saved as drafts
+   - You can still copy generated content manually
 
-To learn more about Next.js, take a look at the following resources:
+## Workflow
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Paste a Shopee/Lazada product link
+2. Click **Fetch** to scrape product info
+3. Click **Generate Content** to create an AI-written post
+4. Edit the text if needed
+5. Click **Post to Threads** (or copy manually)

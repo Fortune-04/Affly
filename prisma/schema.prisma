@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Post {
+  id            String   @id @default(cuid())
+  productUrl    String
+  productName   String
+  productPrice  String?
+  productImage  String?
+  platform      String
+  generatedText String
+  threadPostId  String?
+  status        String   @default("draft")
+  errorMessage  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Settings {
+  id              String  @id @default("default")
+  threadsUserId   String  @default("")
+  threadsToken    String  @default("")
+  aiBaseUrl       String  @default("https://api.groq.com/openai/v1")
+  aiApiKey        String  @default("")
+  aiModel         String  @default("llama-3.3-70b-versatile")
+  defaultTone     String  @default("casual")
+  defaultLanguage String  @default("en")
+  includeEmoji    Boolean @default(true)
+  includeHashtags Boolean @default(true)
+}
